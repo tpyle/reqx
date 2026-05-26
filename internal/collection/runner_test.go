@@ -14,8 +14,8 @@ import (
 
 // captureOutput records calls to OutputWriter methods for assertions.
 type captureOutput struct {
-	steps    []stepRecord
-	summary  summaryRecord
+	steps   []stepRecord
+	summary summaryRecord
 }
 
 type stepRecord struct {

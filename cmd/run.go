@@ -10,9 +10,9 @@ import (
 	reqctx "github.com/tpyle/reqx/internal/context"
 	"github.com/tpyle/reqx/internal/extract"
 	"github.com/tpyle/reqx/internal/request"
-	reqhttp "github.com/tpyle/reqx/internal/request/http"
 	reqgraphql "github.com/tpyle/reqx/internal/request/graphql"
 	reqgrpc "github.com/tpyle/reqx/internal/request/grpc"
+	reqhttp "github.com/tpyle/reqx/internal/request/http"
 	reqtesting "github.com/tpyle/reqx/internal/testing"
 )
 
@@ -24,9 +24,9 @@ var runCmd = &cobra.Command{
 }
 
 var (
-	runContextPath string
+	runContextPath  string
 	runVarOverrides []string
-	runOutput      string
+	runOutput       string
 )
 
 func init() {

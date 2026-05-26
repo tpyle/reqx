@@ -19,10 +19,10 @@ var collectionRunCmd = &cobra.Command{
 }
 
 var (
-	colContextPath      string
-	colVarOverrides     []string
-	colOutput           string
-	colContinueOnFail   bool
+	colContextPath    string
+	colVarOverrides   []string
+	colOutput         string
+	colContinueOnFail bool
 )
 
 func init() {

@@ -26,12 +26,12 @@ type singleRequestOutput struct {
 
 // singleRunResult is the JSON representation of a single request run.
 type singleRunResult struct {
-	Request    string                    `json:"request"`
-	Protocol   string                    `json:"protocol"`
-	StatusCode int                       `json:"status_code"`
-	DurationMs int64                     `json:"duration_ms"`
-	Extracts   []extractRecord           `json:"extracts,omitempty"`
-	Tests      []assertionRecord         `json:"tests,omitempty"`
+	Request    string            `json:"request"`
+	Protocol   string            `json:"protocol"`
+	StatusCode int               `json:"status_code"`
+	DurationMs int64             `json:"duration_ms"`
+	Extracts   []extractRecord   `json:"extracts,omitempty"`
+	Tests      []assertionRecord `json:"tests,omitempty"`
 }
 
 type extractRecord struct {

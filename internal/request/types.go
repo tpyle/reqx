@@ -23,14 +23,14 @@ const (
 
 // RequestFile is the top-level struct for a request TOML file.
 type RequestFile struct {
-	Name        string          `toml:"name"`
-	Description string          `toml:"description"`
-	Protocol    Protocol        `toml:"protocol"`
-	HTTP        *HTTPConfig     `toml:"http"`
-	GRPC        *GRPCConfig     `toml:"grpc"`
-	GraphQL     *GraphQLConfig  `toml:"graphql"`
-	Extracts    []Extract       `toml:"extracts"`
-	Tests       []TestSpec      `toml:"tests"`
+	Name        string         `toml:"name"`
+	Description string         `toml:"description"`
+	Protocol    Protocol       `toml:"protocol"`
+	HTTP        *HTTPConfig    `toml:"http"`
+	GRPC        *GRPCConfig    `toml:"grpc"`
+	GraphQL     *GraphQLConfig `toml:"graphql"`
+	Extracts    []Extract      `toml:"extracts"`
+	Tests       []TestSpec     `toml:"tests"`
 }
 
 // HTTPConfig holds HTTP/HTTPS-specific request configuration.
@@ -46,10 +46,10 @@ type HTTPConfig struct {
 // HTTPBody describes the request body type and its content.
 type HTTPBody struct {
 	// Type is one of: none, json, form, raw.
-	Type string         `toml:"type"`
-	JSON map[string]any `toml:"json"`
+	Type string            `toml:"type"`
+	JSON map[string]any    `toml:"json"`
 	Form map[string]string `toml:"form"`
-	Raw  *RawBody       `toml:"raw"`
+	Raw  *RawBody          `toml:"raw"`
 }
 
 // RawBody carries a verbatim byte payload with an explicit Content-Type.
@@ -61,25 +61,25 @@ type RawBody struct {
 // GRPCConfig holds gRPC-specific request configuration.
 type GRPCConfig struct {
 	// Address is the gRPC server address in "host:port" form.
-	Address   string            `toml:"address"`
+	Address string `toml:"address"`
 	// Service is the fully-qualified service name, e.g. "user.v1.UserService".
-	Service   string            `toml:"service"`
+	Service string `toml:"service"`
 	// Method is the RPC method name, e.g. "GetUser".
-	Method    string            `toml:"method"`
+	Method string `toml:"method"`
 	// UseTLS controls whether TLS is used on the connection.
-	UseTLS    bool              `toml:"use_tls"`
+	UseTLS bool `toml:"use_tls"`
 	// ProtoFile is an optional path to a .proto file. When empty, server
 	// reflection is used to discover the service schema.
 	ProtoFile string            `toml:"proto_file"`
 	Metadata  map[string]string `toml:"metadata"`
 	// Message is the request message body, expressed as a JSON-compatible map.
 	// It will be transcoded to a protobuf message at invocation time.
-	Message   map[string]any    `toml:"message"`
+	Message map[string]any `toml:"message"`
 }
 
 // GraphQLConfig holds GraphQL-specific request configuration.
 type GraphQLConfig struct {
-	URL       string            `toml:"url"`
+	URL string `toml:"url"`
 	// Operation is "query" or "mutation".
 	Operation string            `toml:"operation"`
 	Headers   map[string]string `toml:"headers"`
@@ -96,11 +96,11 @@ type GraphQLQuery struct {
 // successful response.
 type Extract struct {
 	// Variable is the context variable name to write the extracted value into.
-	Variable   string `toml:"variable"`
+	Variable string `toml:"variable"`
 	// Source is where to extract from: "body", "header", or "status_code".
-	Source     string `toml:"source"`
+	Source string `toml:"source"`
 	// Type is the extraction strategy: "jsonpath", "regex", or "full".
-	Type       string `toml:"type"`
+	Type string `toml:"type"`
 	// Expression is the JSONPath expression, regex pattern, or header name,
 	// depending on Type.
 	Expression string `toml:"expression"`
