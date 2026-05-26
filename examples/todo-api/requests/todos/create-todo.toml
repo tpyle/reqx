@@ -1,0 +1,56 @@
+name        = "Create Todo"
+description = "Create a new todo and store its ID for subsequent requests"
+protocol    = "http"
+
+[http]
+method = "POST"
+url    = "{{base_url}}/todos"
+
+[http.headers]
+Authorization = "Bearer {{token}}"
+
+[http.body]
+type = "json"
+
+[http.body.json]
+title = "{{todo_title}}"
+
+# Store the new todo's ID so later requests can reference it.
+[[extracts]]
+variable   = "todo_id"
+source     = "body"
+type       = "jsonpath"
+expression = "$.id"
+
+[[tests]]
+name     = "Returns 201"
+type     = "status_code"
+operator = "eq"
+value    = "201"
+
+[[tests]]
+name       = "ID is present"
+type       = "jsonpath"
+operator   = "exists"
+expression = "$.id"
+
+[[tests]]
+name       = "Title matches what was sent"
+type       = "jsonpath"
+operator   = "eq"
+expression = "$.title"
+value      = "{{todo_title}}"
+
+[[tests]]
+name       = "Not completed by default"
+type       = "jsonpath"
+operator   = "eq"
+expression = "$.completed"
+value      = "false"
+
+[[tests]]
+name       = "Owned by authenticated user"
+type       = "jsonpath"
+operator   = "eq"
+expression = "$.user_id"
+value      = "{{user_id}}"

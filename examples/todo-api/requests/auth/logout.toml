@@ -1,0 +1,23 @@
+name        = "Logout"
+description = "Invalidate the current bearer token"
+protocol    = "http"
+
+[http]
+method = "POST"
+url    = "{{base_url}}/auth/logout"
+
+[http.headers]
+Authorization = "Bearer {{token}}"
+
+[[tests]]
+name     = "Returns 200"
+type     = "status_code"
+operator = "eq"
+value    = "200"
+
+[[tests]]
+name       = "Acknowledged"
+type       = "jsonpath"
+operator   = "eq"
+expression = "$.ok"
+value      = "true"

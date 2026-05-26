@@ -1,0 +1,9 @@
+name = "dev"
+description = "Development environment"
+
+[vars]
+  base_url = "https://httpbin.org"
+  grpc_host = "grpc.example.com:443"
+  origin = "149.23.61.4, 170.85.72.191"
+  password = "dev-pass"
+  username = "dev-user"

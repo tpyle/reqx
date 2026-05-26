@@ -1,0 +1,35 @@
+name        = "Get Todo"
+description = "Fetch a single todo by ID"
+protocol    = "http"
+
+[http]
+method = "GET"
+url    = "{{base_url}}/todos/{{todo_id}}"
+
+[http.headers]
+Authorization = "Bearer {{token}}"
+
+[[tests]]
+name     = "Returns 200"
+type     = "status_code"
+operator = "eq"
+value    = "200"
+
+[[tests]]
+name       = "ID matches"
+type       = "jsonpath"
+operator   = "eq"
+expression = "$.id"
+value      = "{{todo_id}}"
+
+[[tests]]
+name       = "Has title"
+type       = "jsonpath"
+operator   = "exists"
+expression = "$.title"
+
+[[tests]]
+name       = "Has completed flag"
+type       = "jsonpath"
+operator   = "exists"
+expression = "$.completed"

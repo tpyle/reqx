@@ -1,0 +1,29 @@
+name        = "Rename Todo"
+description = "Update only the title of a todo, leaving completed unchanged"
+protocol    = "http"
+
+[http]
+method = "PATCH"
+url    = "{{base_url}}/todos/{{todo_id}}"
+
+[http.headers]
+Authorization = "Bearer {{token}}"
+
+[http.body]
+type = "json"
+
+[http.body.json]
+title = "{{new_title}}"
+
+[[tests]]
+name     = "Returns 200"
+type     = "status_code"
+operator = "eq"
+value    = "200"
+
+[[tests]]
+name       = "Title updated"
+type       = "jsonpath"
+operator   = "eq"
+expression = "$.title"
+value      = "{{new_title}}"

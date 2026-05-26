@@ -1,0 +1,37 @@
+name        = "HTTP GET Example"
+description = "GET request to httpbin"
+protocol    = "http"
+
+[http]
+method = "GET"
+url    = "{{base_url}}/get"
+
+[http.headers]
+"X-Request-Source" = "reqx"
+
+[http.query]
+env = "dev"
+
+[[extracts]]
+variable   = "origin"
+source     = "body"
+type       = "jsonpath"
+expression = "$.origin"
+
+[[tests]]
+name     = "Returns 200"
+type     = "status_code"
+operator = "eq"
+value    = "200"
+
+[[tests]]
+name       = "Has url field"
+type       = "jsonpath"
+operator   = "exists"
+expression = "$.url"
+
+[[tests]]
+name     = "Fast response"
+type     = "duration_ms"
+operator = "lte"
+value    = "5000"

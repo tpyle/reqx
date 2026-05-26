@@ -1,0 +1,37 @@
+name        = "Smoke Test"
+description = """
+Quick health check: verify the API is up, authentication works, and the
+core todo operations return the expected status codes.
+Designed to run fast — no heavy data setup.
+"""
+context = "contexts/local.toml"
+
+[[steps]]
+request = "requests/auth/login.toml"
+name    = "Auth: login succeeds"
+
+[[steps]]
+request = "requests/todos/list-todos.toml"
+name    = "Todos: list returns 200"
+
+[[steps]]
+request = "requests/todos/create-todo.toml"
+name    = "Todos: create returns 201"
+[steps.vars]
+todo_title = "Smoke test item"
+
+[[steps]]
+request = "requests/todos/get-todo.toml"
+name    = "Todos: get returns 200"
+
+[[steps]]
+request = "requests/todos/complete-todo.toml"
+name    = "Todos: patch returns 200"
+
+[[steps]]
+request = "requests/todos/delete-todo.toml"
+name    = "Todos: delete returns 200"
+
+[[steps]]
+request = "requests/auth/logout.toml"
+name    = "Auth: logout succeeds"
