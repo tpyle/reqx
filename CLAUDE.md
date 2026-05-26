@@ -11,3 +11,4 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 * Make sure unit tests pass! If they don't check if the unit test is failing because it's out of date, incorrectly made, or if the code is wrong.
 * Make examples in an `examples/` directory, so that people can figure out how to use the program with examples.
 * Make documentation. Assume you'll be deployed in a place that supports a wiki, so create a `wiki/` folder with documentation on using the library.
+* Run tools for formatting code, when it makes sense. Code should lint and match formatting standards.
