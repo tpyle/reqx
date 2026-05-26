@@ -1,0 +1,12 @@
+name        = "local"
+description = "Local todo-api server (go run ./server)"
+
+[vars]
+base_url = "http://localhost:8080"
+username = "alice"
+password = "password123"
+
+# Populated at runtime by the login step:
+token   = ""
+user_id = ""
+todo_id = ""

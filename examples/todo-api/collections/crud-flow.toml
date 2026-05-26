@@ -1,0 +1,59 @@
+name        = "Todo CRUD Flow"
+description = """
+Full create-read-update-delete lifecycle for a single todo.
+
+Steps:
+  1. Login as alice, extract token + user_id
+  2. Create a todo, extract todo_id
+  3. Read the todo back by ID
+  4. Rename the todo
+  5. Mark the todo complete
+  6. Verify the final state with a GET
+  7. Delete the todo
+  8. Confirm the todo is gone (GET returns 404)
+"""
+context = "contexts/local.toml"
+
+# ── Authentication ──────────────────────────────────────────────────────────
+
+[[steps]]
+request = "requests/auth/login.toml"
+name    = "Login"
+
+# ── Create ───────────────────────────────────────────────────────────────────
+
+[[steps]]
+request = "requests/todos/create-todo.toml"
+name    = "Create todo"
+[steps.vars]
+todo_title = "Buy groceries"
+
+# ── Read ─────────────────────────────────────────────────────────────────────
+
+[[steps]]
+request = "requests/todos/get-todo.toml"
+name    = "Get todo"
+
+# ── Update ───────────────────────────────────────────────────────────────────
+
+[[steps]]
+request = "requests/todos/rename-todo.toml"
+name    = "Rename todo"
+[steps.vars]
+new_title = "Buy organic groceries"
+
+[[steps]]
+request = "requests/todos/complete-todo.toml"
+name    = "Mark complete"
+
+# ── Verify final state ────────────────────────────────────────────────────────
+
+[[steps]]
+request = "requests/todos/get-todo.toml"
+name    = "Verify completed state"
+
+# ── Delete ────────────────────────────────────────────────────────────────────
+
+[[steps]]
+request = "requests/todos/delete-todo.toml"
+name    = "Delete todo"

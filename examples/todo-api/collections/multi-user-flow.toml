@@ -1,0 +1,53 @@
+name        = "Multi-User Isolation"
+description = """
+Verify that alice and bob cannot see each other's todos.
+
+Steps:
+  1. Alice logs in and creates a todo
+  2. Bob logs in (overwrites token in context)
+  3. Bob lists his todos — alice's item must not appear
+  4. Alice logs back in to clean up
+  5. Alice deletes her todo
+"""
+context = "contexts/local.toml"
+
+# ── Alice creates a todo ──────────────────────────────────────────────────────
+
+[[steps]]
+request = "requests/auth/login.toml"
+name    = "Alice: login"
+[steps.vars]
+username = "alice"
+password = "password123"
+
+[[steps]]
+request = "requests/todos/create-todo.toml"
+name    = "Alice: create todo"
+[steps.vars]
+todo_title = "Alice's private task"
+
+# ── Bob should see an empty list ──────────────────────────────────────────────
+
+[[steps]]
+request = "requests/auth/login.toml"
+name    = "Bob: login"
+[steps.vars]
+username = "bob"
+password = "secret"
+
+[[steps]]
+request = "requests/todos/list-todos.toml"
+name    = "Bob: list todos (should be empty)"
+
+# ── Alice cleans up ───────────────────────────────────────────────────────────
+
+[[steps]]
+request = "requests/auth/login.toml"
+name    = "Alice: re-login to get token back"
+[steps.vars]
+username = "alice"
+password = "password123"
+
+[[steps]]
+request = "requests/todos/delete-todo.toml"
+name    = "Alice: delete her todo"

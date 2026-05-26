@@ -1,0 +1,30 @@
+name        = "Delete Todo"
+description = "Permanently remove a todo by ID"
+protocol    = "http"
+
+[http]
+method = "DELETE"
+url    = "{{base_url}}/todos/{{todo_id}}"
+
+[http.headers]
+Authorization = "Bearer {{token}}"
+
+[[tests]]
+name     = "Returns 200"
+type     = "status_code"
+operator = "eq"
+value    = "200"
+
+[[tests]]
+name       = "Deletion confirmed"
+type       = "jsonpath"
+operator   = "eq"
+expression = "$.deleted"
+value      = "true"
+
+[[tests]]
+name       = "ID in response matches"
+type       = "jsonpath"
+operator   = "eq"
+expression = "$.id"
+value      = "{{todo_id}}"

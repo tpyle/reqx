@@ -1,0 +1,52 @@
+name        = "Login"
+description = "Authenticate with username/password and store the bearer token"
+protocol    = "http"
+
+[http]
+method = "POST"
+url    = "{{base_url}}/auth/login"
+
+[http.body]
+type = "json"
+
+[http.body.json]
+username = "{{username}}"
+password = "{{password}}"
+
+# Store the token and user ID for subsequent requests.
+[[extracts]]
+variable   = "token"
+source     = "body"
+type       = "jsonpath"
+expression = "$.token"
+
+[[extracts]]
+variable   = "user_id"
+source     = "body"
+type       = "jsonpath"
+expression = "$.user.id"
+
+[[tests]]
+name     = "Returns 200"
+type     = "status_code"
+operator = "eq"
+value    = "200"
+
+[[tests]]
+name       = "Token present"
+type       = "jsonpath"
+operator   = "exists"
+expression = "$.token"
+
+[[tests]]
+name       = "User ID present"
+type       = "jsonpath"
+operator   = "exists"
+expression = "$.user.id"
+
+[[tests]]
+name       = "Username matches"
+type       = "jsonpath"
+operator   = "eq"
+expression = "$.user.username"
+value      = "{{username}}"

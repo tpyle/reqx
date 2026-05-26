@@ -1,0 +1,27 @@
+name        = "HTTP POST Example"
+description = "POST JSON body to httpbin"
+protocol    = "http"
+
+[http]
+method = "POST"
+url    = "{{base_url}}/post"
+
+[http.body]
+type = "json"
+
+[http.body.json]
+username = "{{username}}"
+action   = "login"
+
+[[tests]]
+name     = "Returns 200"
+type     = "status_code"
+operator = "eq"
+value    = "200"
+
+[[tests]]
+name       = "Echoes username"
+type       = "jsonpath"
+operator   = "eq"
+expression = "$.json.username"
+value      = "{{username}}"

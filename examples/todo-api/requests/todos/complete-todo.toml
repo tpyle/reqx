@@ -1,0 +1,36 @@
+name        = "Complete Todo"
+description = "Mark a todo as completed"
+protocol    = "http"
+
+[http]
+method = "PATCH"
+url    = "{{base_url}}/todos/{{todo_id}}"
+
+[http.headers]
+Authorization = "Bearer {{token}}"
+
+[http.body]
+type = "json"
+
+[http.body.json]
+completed = true
+
+[[tests]]
+name     = "Returns 200"
+type     = "status_code"
+operator = "eq"
+value    = "200"
+
+[[tests]]
+name       = "Completed flag is true"
+type       = "jsonpath"
+operator   = "eq"
+expression = "$.completed"
+value      = "true"
+
+[[tests]]
+name       = "ID is unchanged"
+type       = "jsonpath"
+operator   = "eq"
+expression = "$.id"
+value      = "{{todo_id}}"

@@ -1,0 +1,28 @@
+name        = "gRPC Example"
+description = "Sample gRPC request using server reflection"
+protocol    = "grpc"
+
+[grpc]
+address = "{{grpc_host}}"
+service = "user.v1.UserService"
+method  = "GetUser"
+use_tls = true
+# Optional: proto_file = "protos/user/v1/user.proto"
+
+[grpc.metadata]
+"authorization" = "Bearer {{access_token}}"
+
+[grpc.message]
+id = "{{user_id}}"
+
+[[extracts]]
+variable   = "user_name"
+source     = "body"
+type       = "jsonpath"
+expression = "$.name"
+
+[[tests]]
+name       = "Has name"
+type       = "jsonpath"
+operator   = "exists"
+expression = "$.name"

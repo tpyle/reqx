@@ -1,0 +1,29 @@
+name        = "List Todos"
+description = "Fetch all todos owned by the authenticated user"
+protocol    = "http"
+
+[http]
+method = "GET"
+url    = "{{base_url}}/todos"
+
+[http.headers]
+Authorization = "Bearer {{token}}"
+
+[[tests]]
+name     = "Returns 200"
+type     = "status_code"
+operator = "eq"
+value    = "200"
+
+[[tests]]
+name       = "Response has todos array"
+type       = "jsonpath"
+operator   = "exists"
+expression = "$.todos"
+
+[[tests]]
+name       = "Content-Type is JSON"
+type       = "header"
+operator   = "contains"
+header     = "Content-Type"
+value      = "application/json"

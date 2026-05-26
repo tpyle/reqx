@@ -1,0 +1,11 @@
+name        = "httpbin Flow"
+description = "A two-step collection demonstrating context variable flow"
+context     = "testdata/contexts/dev.toml"
+
+[[steps]]
+request = "testdata/requests/http-get.toml"
+name    = "GET request"
+
+[[steps]]
+request = "testdata/requests/http-post.toml"
+name    = "POST request"

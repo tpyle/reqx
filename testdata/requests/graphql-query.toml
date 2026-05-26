@@ -1,0 +1,36 @@
+name        = "GraphQL Query Example"
+description = "Sample GraphQL query (replace url with your endpoint)"
+protocol    = "graphql"
+
+[graphql]
+url       = "{{graphql_url}}"
+operation = "query"
+
+[graphql.headers]
+"Authorization" = "Bearer {{access_token}}"
+
+[graphql.query]
+body = """
+query GetUser($id: ID!) {
+  user(id: $id) {
+    id
+    name
+    email
+  }
+}
+"""
+
+[graphql.variables]
+id = "{{user_id}}"
+
+[[tests]]
+name       = "No errors"
+type       = "jsonpath"
+operator   = "not_exists"
+expression = "$.errors"
+
+[[tests]]
+name       = "Has data"
+type       = "jsonpath"
+operator   = "exists"
+expression = "$.data"
